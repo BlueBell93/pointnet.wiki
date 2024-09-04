@@ -30,6 +30,8 @@ Die Namen der Datensätze liegen als txt-Datei vor und werden genutzt, um die Da
 ### sem_seg/indoor3d_util.py
 In der Datei `sem_seg/gen_indoor3d_h5.py` wird die Funktion `room2blocks_wrapper_normalized` aufgerufen. Sie selber lädt den Datensatz in ein numpy array. Interessant ist hierbei das Datenformat, in dem die Punktwolken vorliegen müssen: txt oder npy. Da meine Daten als ply-file vorliegen, muss ich diese zuerst konvertieren. Nach dem Laden wird die Funktion `room2blocks_plus_normalized` aufgerufen. Sie ist für das Aufteilen des Datensatzes in Blöcke zuständig und für das Normalisieren der xyz-Daten innerhalb der Blöcke und das Skalieren der rgb-Blöcke (letzteres global). Die XYZ-Kanäle sind im Channel 012, die skalierten RGB-Werte im Channel 345 und die normalisierten XYZ-Werte im Channel 678. Zurückgegeben werden diese Batch Daten und die Batch-Label.
 
+Nach der `room2blocks`-Methode müssen die Daten vorher aligned sein (aligned mit der XYZ Achse).
+
 ### data_prep_util
 Zum Laden/Speichern der Daten.
 
