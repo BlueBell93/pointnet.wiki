@@ -3,6 +3,7 @@ Hier wird der Frage nachgegangen, wie die Daten vorverarbeitet und vorliegen mü
 
 ## Datenformat
 Die Daten müssen im `h5`- Dateiformat vorliegen. 
+Dabei ist das Format Nx7 mit N Datenpunkten (pro Zeile 1 Punkt) und 7 Spalten für die xyz, rgb und label-Wert.
 
 ## S3DIS
 Folgende Dateien sind wichtig und können angepasst werden, um auf andere Datensätze zu funktionieren
@@ -36,3 +37,17 @@ Nach der `room2blocks`-Methode müssen die Daten vorher aligned sein (aligned mi
 Zum Laden/Speichern der Daten.
 
 ### Notwendige Anpassungen im Datensatz
+- alignen mit den xyz-Achsen (siehe indoor3d_util.room2blocks() Methode in sem_seg) ???
+- Shiften von jedem Punkt, damit der negativste Punkt im Urpsrung quasi liegt (Beispiel, wie sie das machen gibt es hier: indoor3d_util.collect_point_label)
+- Speichern als npy-file der Form N x 7 (N: Anzahl der Punkte), 7 Spalten für die xyz,rgb,l-Daten (wobei l für das label steht)
+
+## S3DIS
+- Datensatz, Innenraumszene, Punktwolke, large scaled
+- 6 Areas aus 3 Gebäuden
+- Büro- und Bildungsgebäude wie Auditorium, Toiletten, Lobbies, Büros, Konferenzräume, Treppengehäuse, Hallen, offene Räume
+- 12 semantische label (ceiling, floor, wall, beam, column, window and door, table, chair, sofa, bookcase and board), clutter class für andere Elemente
+- Gebäude 1: Area 1, 3, 6
+- Gebäude 2: Area 2, 4
+- Gebäude 3: Area 5
+- X, Y, Z, R, G, B
+- es gibt eine globally aligned pointcloud
